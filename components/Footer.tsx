@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { OPERATOR_NAME } from "@/lib/pages/trust";
 import type { NavLink } from "@/lib/site";
+import { SeasonToggle } from "@/components/SeasonToggle";
+import { seasonTheme } from "@/lib/season";
 import { SteamWishlist } from "@/components/SteamWishlist";
 
 type Props = {
@@ -54,6 +56,7 @@ export function Footer({ siteName, disclaimer, homeHref, links = [], navLabel }:
               {l.label}
             </Link>
           ))}
+          {seasonTheme && <SeasonToggle locale={isZh ? "zh" : "en"} />}
         </nav>
         <p className="disclaimer">{isZh ? `由 ${OPERATOR_NAME.zh}运营` : `Operated by ${OPERATOR_NAME.en}`}</p>
       </div>

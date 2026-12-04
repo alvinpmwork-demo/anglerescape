@@ -1,0 +1,107 @@
+/* Holiday decoration, active only while <html data-season="xmas"> is set.
+   Everything is background, pseudo element or absolute/fixed positioning with
+   pointer-events: none, so nothing enters the document flow. No network
+   requests: shapes are inline SVG data URIs and gradients. */
+
+/* Footer switch. Hidden (display:none, so also out of the accessibility tree)
+   until the head script marks <html data-season-ui>. Both labels share one grid
+   cell, so switching the text never changes the size. */
+.season-only { display: none; }
+html[data-season-ui] .season-only {
+  display: inline-grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+}
+html[data-season-ui] .season-only:hover { color: var(--accent); }
+html[data-season-ui] .season-only > span { grid-area: 1 / 1; visibility: hidden; }
+html[data-season-ui] .season-only > .season-off { visibility: visible; }
+html[data-season-ui]:not([data-season]) .season-only > .season-off { visibility: hidden; }
+html[data-season-ui]:not([data-season]) .season-only > .season-on { visibility: visible; }
+
+/* Thin ribbon along the top of the sticky header (the header already is positioned). */
+html[data-season="xmas"] .site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #b91c1c 0 18px, #fff 18px 24px, #166534 24px 42px, #fff 42px 48px);
+}
+
+/* Small snowflake just right of the logo, in the gap before the navigation. */
+html[data-season="xmas"] .logo { position: relative; }
+html[data-season="xmas"] .logo::after {
+  content: "";
+  position: absolute;
+  top: -.2rem;
+  right: -.8rem;
+  width: .7rem;
+  height: .7rem;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b91c1c' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* A few static snow dots behind the page content. */
+html[data-season="xmas"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 16rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .8;
+  background:
+    radial-gradient(circle, #cfe0f0 0 2px, transparent 3px) 30px 40px / 210px 170px,
+    radial-gradient(circle, #d9e7f4 0 1.5px, transparent 2.5px) 120px 100px / 170px 130px;
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+}
+
+/* Thin line along the top of the footer. */
+html[data-season="xmas"] .site-footer { position: relative; }
+html[data-season="xmas"] .site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #b91c1c 0 14px, #fff 14px 20px, #166534 20px 34px, #fff 34px 40px);
+}
+
+/* Accents lean slightly red and green; white text keeps at least 4.5:1 contrast. */
+html[data-season="xmas"] .btn-primary { background: #166534; }
+html[data-season="xmas"] .btn-primary:hover { background: #14532d; }
+
+/* Falling snow: two layers, transform only, and only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season="xmas"] body::after,
+  html[data-season="xmas"]::after {
+    content: "";
+    position: fixed;
+    inset: -240px 0 0 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .7;
+    background:
+      radial-gradient(circle, #cfe0f0 0 2px, transparent 3px) 60px 30px / 240px 240px,
+      radial-gradient(circle, #d9e7f4 0 1.5px, transparent 2.5px) 170px 150px / 240px 240px;
+    will-change: transform;
+    animation: season-snow 16s linear infinite;
+  }
+  html[data-season="xmas"]::after {
+    opacity: .5;
+    background:
+      radial-gradient(circle, #cfe0f0 0 2.5px, transparent 3.5px) 20px 90px / 320px 320px,
+      radial-gradient(circle, #d9e7f4 0 1.5px, transparent 2.5px) 200px 220px / 320px 320px;
+    inset: -320px 0 0 0;
+    animation: season-snow-slow 26s linear infinite;
+  }
+  @keyframes season-snow { to { transform: translateY(240px); } }
+  @keyframes season-snow-slow { to { transform: translateY(320px); } }
+}
