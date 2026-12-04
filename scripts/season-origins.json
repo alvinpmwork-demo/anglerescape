@@ -1,0 +1,4 @@
+{
+  "comment": "Origins that <link>, <script src>, <img> and similar tags may point to, besides the site itself. Keep this empty: the holiday decoration must not add third-party requests.",
+  "origins": []
+}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Clarity } from "@/components/Clarity";
 import { Analytics } from "@/components/Analytics";
 import "../globals.css";
+import { SeasonHead } from "@/components/SeasonHead";
 import { JsonLd } from "@/components/JsonLd";
 import { operatorNode, organizationNode, website } from "@/lib/schema";
 import { homeZh } from "@/lib/content";
@@ -32,7 +33,10 @@ export default function ZhLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-Hans">
+    <html lang="zh-Hans" suppressHydrationWarning>
+      <head>
+        <SeasonHead />
+      </head>
       <body>
         <Clarity />
         <Analytics locale="zh" />

@@ -12,7 +12,10 @@
     "check:ga4": "node scripts/check-ga4.mjs",
     "test:check-ga4": "node --test scripts/check-ga4.test.mjs",
     "check:email-protection": "node scripts/check-email-protection.mjs",
-    "test:check-email-protection": "node --test scripts/check-email-protection.test.mjs"
+    "test:check-email-protection": "node --test scripts/check-email-protection.test.mjs",
+    "check:season": "node scripts/check-season.mjs",
+    "test:season": "node scripts/test-season.mjs",
+    "test:season-injection": "node scripts/test-season-injection.mjs"
   },
   "dependencies": {
     "react": "19.1.0",

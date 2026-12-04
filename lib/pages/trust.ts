@@ -1,5 +1,9 @@
 import type { ArticleContent } from "./types";
 
+// Same build-time master switch as lib/season.ts (kept import-free: scripts/check-clarity.mjs
+// compiles this file on its own). NEXT_PUBLIC_SEASON_THEME=0 drops the holiday-decoration sentence.
+const seasonTheme = typeof process === "undefined" || process.env.NEXT_PUBLIC_SEASON_THEME !== "0";
+
 export const OPERATOR_NAME = {
   en: "Arlo, independent developer",
   zh: "Arlo 独立开发者",
@@ -287,6 +291,9 @@ export const privacyEn: ArticleContent = {
         "To revoke your consent: use the \"Analytics choices\" button in the bottom-right corner of the page to open the consent banner again and click \"Decline\". When you revoke consent, we will stop loading analytics, delete the analytics cookies, and reload the page.",
         `Questions about analytics or privacy: ${CONTACT_EMAIL}`,
         "We may use Cloudflare Web Analytics to count visits. It doesn't use cookies and only gives us aggregated numbers, such as page views, countries, and referring websites.",
+        ...(seasonTheme
+          ? ["If you turn off the holiday decorations with the footer switch, that preference is kept only as an on/off value in your browser's local storage; it contains no personal information and is never sent to a server."]
+          : []),
       ],
       links: [
         { label: "Microsoft Privacy Statement", href: "https://privacy.microsoft.com/privacystatement" },
@@ -349,6 +356,7 @@ export const privacyZh: ArticleContent = {
         "撤回同意：使用页面右下角的「分析选项」按钮再次打开同意横幅，点击「拒绝」。撤回同意后，我们将停止加载分析工具、删除分析 Cookie 并刷新页面。",
         `统计或隐私问题请发邮件至：${CONTACT_EMAIL}`,
         "我们可能使用 Cloudflare Web Analytics 统计访问量。它不使用 Cookie，我们只能看到汇总数据，例如页面访问量、国家和来源网站。",
+        ...(seasonTheme ? ["如果你通过页脚开关关闭节日装扮，这个偏好仅以开关值保存在浏览器本地存储中，不含个人信息，也不会发送到服务器。"] : []),
       ],
       links: [
         { label: "微软隐私声明", href: "https://privacy.microsoft.com/privacystatement" },

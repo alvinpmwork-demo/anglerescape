@@ -25,3 +25,17 @@ jobs:
       - run: npm run test:check-ga4
       - run: npm run check:email-protection
       - run: npm run test:check-email-protection
+      - name: Season theme checks
+        run: |
+          npm run check:season
+          git fetch --depth=1 origin main
+          git worktree add ../ae-main FETCH_HEAD
+          (cd ../ae-main && npm ci --ignore-scripts && npm run build)
+          SEASON_BASELINE_DIST=../ae-main/out npm run check:season
+          NEXT_PUBLIC_SEASON_THEME=0 npm run build
+          SEASON_EXPECT=off npm run check:season
+          npm run build
+      - run: npm install --no-save playwright@1.65.1
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:season
+      - run: npm run test:season-injection
