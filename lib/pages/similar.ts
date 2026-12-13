@@ -44,7 +44,7 @@ export const similarEn: ArticleContent = {
     {
       h2: "Chase Pick: Angler Escape",
       paragraphs: [
-        "Angler Escape is built around what happens after you are spotted: chases, line-of-sight breaks, and the Second Escape. Rounds are short, fails are loud, and the comedy comes from getting caught and still trying again. Pure fiction, browser-friendly, bilingual.",
+        "Angler Escape is built around what happens after you are spotted: chases, line-of-sight breaks, and the [Second Escape](/play/second-escape/). Rounds are short, fails are loud, and the comedy comes from getting caught and still trying again. Pure fiction, browser-friendly, bilingual.",
       ],
     },
     {
@@ -188,7 +188,7 @@ export const similarZh: ArticleContent = {
     {
       h2: "躲巡查逃跑型：钓鱼佬大逃亡",
       paragraphs: [
-        "本作把重点放在「被发现之后」：追逐、甩视线，被抓了还能二次逃脱。短局、翻车名场面多，浏览器可玩，中英双语。纯属虚构娱乐。",
+        "本作把重点放在「被发现之后」：追逐、甩视线，[被抓了还能二次逃脱](/zh/play/second-escape/)。短局、翻车名场面多，浏览器可玩，中英双语。纯属虚构娱乐。",
       ],
     },
     {
