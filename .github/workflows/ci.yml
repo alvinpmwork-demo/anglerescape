@@ -19,6 +19,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: node scripts/check-inline-link-leak.mjs
       - run: npm run check:clarity
       - run: npm run test:check-clarity
       - run: npm run check:ga4
