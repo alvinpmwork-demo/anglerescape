@@ -9,6 +9,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProtectedEmail, isMailtoHref, withProtectedEmail } from "@/components/ProtectedEmail";
+import { withInlineLinks } from "@/components/InlineLinks";
 import { article, faqPage, videoGame } from "@/lib/schema";
 
 type Props = { content: ArticleContent };
@@ -110,7 +111,7 @@ export function ArticlePage({ content: c }: Props) {
                 </div>
               ) : null}
               {section.paragraphs?.map((p) => (
-                <p key={p.slice(0, 32)}>{withProtectedEmail(p)}</p>
+                <p key={p.slice(0, 32)}>{withInlineLinks(p)}</p>
               ))}
               {section.subsections?.map((sub) => (
                 <div key={sub.title} className="act-card">
@@ -163,7 +164,7 @@ export function ArticlePage({ content: c }: Props) {
                       {section.table.rows.map((row) => (
                         <tr key={row.join("|")}>
                           {row.map((cell, i) => (
-                            <td key={`${row[0]}-${i}`}>{cell}</td>
+                            <td key={`${row[0]}-${i}`}>{withInlineLinks(cell)}</td>
                           ))}
                         </tr>
                       ))}

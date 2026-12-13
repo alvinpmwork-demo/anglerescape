@@ -75,7 +75,7 @@ export const charactersEn: ArticleContent = {
     {
       h2: "Ah Diao and Captain Zhang in Second Escape",
       paragraphs: [
-        "Second Escape, the free browser level you can play today, starts after Captain Zhang has already spotted Ah Diao. The Captain sweeps his flashlight across the bank while you duck behind rocks and wait for the cone to pass; the moment he turns away, you run for the exit. Learning the Captain's sweep pattern is the whole trick.",
+        "Second Escape, [the free browser level you can play today](/play/second-escape/), starts after Captain Zhang has already spotted Ah Diao. The Captain sweeps his flashlight across the bank while you duck behind rocks and wait for the cone to pass; the moment he turns away, you run for the exit. Learning the Captain's sweep pattern is the whole trick.",
       ],
       links: [{ label: "Play Second Escape free →", href: "/play/second-escape/" }],
     },
@@ -202,7 +202,7 @@ export const charactersZh: ArticleContent = {
     {
       h2: "二次逃脱里的阿钓和老张",
       paragraphs: [
-        "现在就能玩的「二次逃脱」，开场时老张已经发现了阿钓。老张用手电扫过岸边，你躲在石头后面等光圈过去；他一转身，你就冲向出口。摸清老张的巡视节奏，就是通关的全部诀窍。",
+        "[现在就能玩的「二次逃脱」](/zh/play/second-escape/)，开场时老张已经发现了阿钓。老张用手电扫过岸边，你躲在石头后面等光圈过去；他一转身，你就冲向出口。摸清老张的巡视节奏，就是通关的全部诀窍。",
         "阿钓嘴上永不空军（繁体网友常说「釣魚 空軍」），但在游戏里，能空手全身而退已经算赢了。",
       ],
       links: [{ label: "二次逃脱在线玩 →", href: "/zh/play/second-escape/" }],
