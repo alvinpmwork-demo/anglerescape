@@ -73,9 +73,34 @@ try {
   await expectRed('8. title differs from baseline', run('scripts/check-season.mjs', {
     SEASON_DIST: changed, SEASON_BASELINE_DIST: base,
   }), /differ from the baseline/);
-  // 9. Snowflake moved over the logo text: the Playwright geometry check must fail.
+  // 9. New page (absent from the baseline): comparison skipped, everything else still checked.
+  const withNewPage = async (name, edit = (html) => html) => {
+    const dist = join(workspace, name);
+    await mkdir(join(dist, 'new-page'), { recursive: true });
+    await copyFile(join(base, 'index.html'), join(dist, 'index.html'));
+    await copyFile(join(base, '404.html'), join(dist, '404.html'));
+    await writeFile(join(dist, 'new-page', 'index.html'), edit(await readFile(join(base, 'index.html'), 'utf8')));
+    return dist;
+  };
+  const againstBase = (dist) => run('scripts/check-season.mjs', { SEASON_DIST: dist, SEASON_BASELINE_DIST: base });
+  const added = againstBase(await withNewPage('v9'));
+  assert.equal(added.status, 0, `new page must pass:\n${added.stdout}${added.stderr}`);
+  assert.match(added.stdout, /new-page\/index\.html/);
+  console.log('green as expected: 9. new page not in baseline passes');
+  await expectRed('10. new page without season CSS', againstBase(await withNewPage('v10', (html) =>
+    html.replace(/<style id="season-css">[\s\S]*?<\/style>/, ''))), /new-page\/index\.html: expected exactly one season stylesheet/);
+  await expectRed('11. new page without footer switch', againstBase(await withNewPage('v11', (html) =>
+    html.replace(/<button[^>]*id="season-toggle"[\s\S]*?<\/button>/, ''))), /new-page\/index\.html: expected exactly one footer switch/);
+  await expectRed('12. new page with third-party <script src>', againstBase(await withNewPage('v12', (html) =>
+    html.replace('</head>', '<script src="https://example.com/x.js"></script></head>'))), /new-page\/index\.html: new external origin.*example\.com/);
+  // 13. Page present in the baseline but deleted from the current build.
+  const missing = join(workspace, 'v13');
+  await mkdir(missing);
+  await copyFile(join(base, '404.html'), join(missing, '404.html'));
+  await expectRed('13. baseline page missing from the build', againstBase(missing), /index\.html: page missing compared with the baseline/);
+  // 14. Snowflake moved over the logo text: the Playwright geometry check must fail.
   if (process.env.SEASON_SKIP_BROWSER !== '1') {
-    await expectRed('9. snowflake over the logo text', run('scripts/test-season.mjs', {
+    await expectRed('14. snowflake over the logo text', run('scripts/test-season.mjs', {
       SEASON_GEOMETRY_ONLY: '1', SEASON_INJECT_CSS: 'html[data-season="xmas"] .logo::after{top:.4rem;right:3rem}',
     }), /overlaps the logo text/);
   }
