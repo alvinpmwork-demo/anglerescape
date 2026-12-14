@@ -17,7 +17,7 @@ export const beginnerFishingGamesEn: ArticleContent = {
     {
       h2: "Tiny Fishing for a quick first cast",
       paragraphs: [
-        "Open Tiny Fishing on Poki and cast your line. The hook collects fish as it comes back up, and the catch earns cash when you reach the surface. The first cast is easy to follow because you have one clear goal and can see what you caught before deciding what to do on your next cast.",
+        "Open Tiny Fishing on Poki and cast your line. The hook collects fish as it comes back up, and selling your catch earns cash for upgrades. The first cast is easy to follow because you have one clear goal and can see what you caught before deciding what to do on your next cast.",
         "If your hook keeps filling up before it reaches the surface, raise the maximum number of fish you can catch per cast. If you want to see fish your hook hasn’t reached yet, increase the maximum depth. Change one upgrade at a time so you can see what it does. Poki also lists an offline earnings upgrade for earning cash between sessions.",
         "Tiny Fishing fits a short break because each cast gives you a natural stopping point. The appeal is seeing what your next haul brings in as you go deeper. Poki lists support for phones, tablets, and computers.",
       ],

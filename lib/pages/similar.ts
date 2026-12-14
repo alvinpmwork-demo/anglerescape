@@ -45,6 +45,7 @@ export const similarEn: ArticleContent = {
       h2: "Chase Pick: Angler Escape",
       paragraphs: [
         "Angler Escape is built around what happens after you are spotted: chases, line-of-sight breaks, and the [Second Escape](/play/second-escape/). Rounds are short, fails are loud, and the comedy comes from getting caught and still trying again. Pure fiction, browser-friendly, bilingual.",
+        "If you would rather start with a calmer pick, see our list of [easy fishing games for beginners](/fishing-games/easy-fishing-games-for-beginners/), which covers a free browser game and two Steam games.",
       ],
     },
     {
