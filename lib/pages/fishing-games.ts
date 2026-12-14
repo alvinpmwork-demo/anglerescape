@@ -114,6 +114,7 @@ export const fishingGamesEn: ArticleContent = {
   ],
   related: [
     { label: "Play Second Escape free", href: "/play/second-escape/" },
+    { label: "Easy fishing games for beginners", href: "/fishing-games/easy-fishing-games-for-beginners/" },
     { label: "Games like unBAITable", href: "/similar-games/" },
     { label: "Illegal fishing games (all fiction)", href: "/similar-games/illegal-fishing-games/" },
     { label: "Chinese fishing guy meme explained", href: "/meme/fishing-guy-meme/" },

@@ -15,6 +15,7 @@ export const playEn: ArticleContent = {
       h2: "Playable Now: Second Escape",
       paragraphs: [
         "Second Escape drops you in already caught. Sneak past the Inspector's flashlight cone, duck into the shadows behind the rocks (they block the beam), and slip into the bushes by the exit. Linger in the light and the detection meter fills up; bump into the Inspector and you're busted again. A round takes less than a minute and restarts instantly, so it's an easy one to squeeze into a break.",
+        "If you want a game where you actually cast a line, see these [easy fishing games for beginners](/fishing-games/easy-fishing-games-for-beginners/).",
       ],
       cards: [
         {

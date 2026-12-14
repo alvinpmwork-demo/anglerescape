@@ -73,6 +73,7 @@ export const guideEn: ArticleContent = {
       h2: "Caught? Go for the Second Escape",
       paragraphs: [
         "Once you are cuffed, a mini-game starts: mash to wriggle free and slip away when the Captain turns. Succeed and you keep half your catch. Second Escape is also playable as its own short mode if you want to practice the comeback without a full heist.",
+        "New to fishing games in general? Our guide to [easy fishing games for beginners](/fishing-games/easy-fishing-games-for-beginners/) is a gentler place to start.",
       ],
       links: [
         { label: "Practice Second Escape →", href: "/play/second-escape/" },
