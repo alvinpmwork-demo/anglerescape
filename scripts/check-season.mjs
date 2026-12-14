@@ -1,7 +1,9 @@
 // Checks the holiday decoration in a finished static export (reads out/, run after `npm run build`).
 //   SEASON_DIST             build directory (default out/)
 //   SEASON_EXPECT=off       expect a build made with NEXT_PUBLIC_SEASON_THEME=0: nothing may be output
-//   SEASON_BASELINE_DIST    optional build of main; metadata and external origins must not change
+//   SEASON_BASELINE_DIST    optional build of main; metadata and external origins must not change.
+//                           Pages that do not exist in the baseline are new pages: the comparison is skipped
+//                           for them, every other check (decoration, origin allowlist) still applies.
 import { readFile, readdir } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { posix } from 'node:path';
@@ -137,6 +139,7 @@ export async function runChecks({ dist, expectOff = false, baseline, allowed }) 
   const pages = await htmlPages(dist);
   if (!pages.has('404.html')) errors.push('404.html: page missing from the build');
   const baselinePages = baseline ? await htmlPages(baseline) : undefined;
+  const newPages = [];
   const cssSeen = new Set();
   let cssBytes = 0;
   for (const [path, html] of pages) {
@@ -173,7 +176,7 @@ export async function runChecks({ dist, expectOff = false, baseline, allowed }) 
     if (extra.length) report(`new external origin in link/script/img: ${extra.join(', ')}`);
     if (baselinePages) {
       const base = baselinePages.get(path);
-      if (!base) report('page does not exist in the baseline build');
+      if (!base) newPages.push(path);
       else {
         if (metadata(html) !== metadata(base)) report('title/description/H1/canonical/hreflang/JSON-LD differ from the baseline');
         const had = externalOrigins(base);
@@ -186,7 +189,7 @@ export async function runChecks({ dist, expectOff = false, baseline, allowed }) 
   if (baselinePages) {
     for (const path of baselinePages.keys()) if (!pages.has(path)) errors.push(`${path}: page missing compared with the baseline`);
   }
-  return { errors, pages: pages.size, cssBytes };
+  return { errors, pages: pages.size, cssBytes, newPages };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
@@ -194,11 +197,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const expectOff = process.env.SEASON_EXPECT === 'off';
   const baseline = process.env.SEASON_BASELINE_DIST || undefined;
   const { origins } = JSON.parse(await readFile(new URL('./season-origins.json', import.meta.url), 'utf8'));
-  const { errors, pages, cssBytes } = await runChecks({ dist, expectOff, baseline, allowed: origins });
+  const { errors, pages, cssBytes, newPages } = await runChecks({ dist, expectOff, baseline, allowed: origins });
   if (errors.length) {
     console.error(errors.join('\n'));
     console.error(`\ncheck:season failed with ${errors.length} error(s).`);
     process.exit(1);
   }
-  console.log(`check:season passed for ${pages} HTML pages${expectOff ? ' (switch off: nothing output)' : ` (season CSS ${cssBytes} bytes gzipped)`}${baseline ? ', metadata identical to baseline' : ''}.`);
+  if (newPages.length) console.log(`New pages not in the baseline (baseline comparison skipped, other checks applied): ${newPages.join(', ')}`);
+  console.log(`check:season passed for ${pages} HTML pages${expectOff ? ' (switch off: nothing output)' : ` (season CSS ${cssBytes} bytes gzipped)`}${baseline ? ', metadata identical to baseline for existing pages' : ''}.`);
 }
