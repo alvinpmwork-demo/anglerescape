@@ -94,6 +94,7 @@ export const beginnerFishingGamesEn: ArticleContent = {
     { label: "Fishing games", href: "/fishing-games/" },
     { label: "Play Second Escape free", href: "/play/second-escape/" },
     { label: "Second Escape controls and in-game tips", href: "/guides/how-to-escape-inspector/" },
+    { label: "Cozy fishing games", href: "/fishing-games/cozy-fishing-games/" },
   ],
   schemaType: "Article",
 };

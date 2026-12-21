@@ -21,6 +21,7 @@ export { luyaZh } from "./luya";
 export { illegalFishingEn } from "./illegal-fishing";
 export { fishingGamesEn, fishingGamesZh } from "./fishing-games";
 export { beginnerFishingGamesEn } from "./fishing-games-beginners";
+export { cozyFishingGamesEn } from "./fishing-games-cozy";
 export { aboutEn, aboutZh, contactEn, contactZh, privacyEn, privacyZh, CONTACT_EMAIL } from "./trust";
 
 import type { ArticleContent } from "./types";
@@ -45,6 +46,7 @@ import { luyaZh } from "./luya";
 import { illegalFishingEn } from "./illegal-fishing";
 import { fishingGamesEn, fishingGamesZh } from "./fishing-games";
 import { beginnerFishingGamesEn } from "./fishing-games-beginners";
+import { cozyFishingGamesEn } from "./fishing-games-cozy";
 import { aboutEn, aboutZh, contactEn, contactZh, privacyEn, privacyZh } from "./trust";
 
 /** All SEO article pages for sitemap / tooling */
@@ -76,6 +78,7 @@ export const allArticles: ArticleContent[] = [
   fishingGamesEn,
   fishingGamesZh,
   beginnerFishingGamesEn,
+  cozyFishingGamesEn,
   aboutEn,
   aboutZh,
   contactEn,
