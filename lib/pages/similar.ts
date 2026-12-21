@@ -26,6 +26,9 @@ export const similarEn: ArticleContent = {
           body: "A free pixel-art browser game (also on Android). You fish, cook, sell, and fill a collection. The pace is gentle—great for a short break when you do not want alarms and chases.",
         },
       ],
+      links: [
+        { label: "For more low-stress picks compared by difficulty and platform, read our cozy fishing games breakdown", href: "/fishing-games/cozy-fishing-games/" },
+      ],
     },
     {
       h2: "Stealth Picks",
@@ -45,7 +48,7 @@ export const similarEn: ArticleContent = {
       h2: "Chase Pick: Angler Escape",
       paragraphs: [
         "Angler Escape is built around what happens after you are spotted: chases, line-of-sight breaks, and the [Second Escape](/play/second-escape/). Rounds are short, fails are loud, and the comedy comes from getting caught and still trying again. Pure fiction, browser-friendly, bilingual.",
-        "If you would rather start with a calmer pick, see our list of [easy fishing games for beginners](/fishing-games/easy-fishing-games-for-beginners/), which covers a free browser game and two Steam games.",
+        "If you would rather start with a calmer pick, see our list of [easy fishing games for beginners](/fishing-games/easy-fishing-games-for-beginners/), which covers two free browser games and two Steam games.",
       ],
     },
     {
@@ -139,6 +142,7 @@ export const similarEn: ArticleContent = {
     { label: "Angler Escape vs unBAITable", href: "/vs/unbaitable/", note: "the head-to-head comparison" },
     { label: "Illegal fishing games (all fiction)", href: "/similar-games/illegal-fishing-games/", note: "run-from-the-warden picks" },
     { label: "All fishing games (free online + best picks)", href: "/fishing-games/" },
+    { label: "Cozy fishing games", href: "/fishing-games/cozy-fishing-games/" },
     { label: "Play Angler Escape", href: "/play/" },
     { label: "Fishing guy meme explained", href: "/meme/fishing-guy-meme/", note: "where the theme comes from" },
     { label: "How to escape the Inspector", href: "/guides/how-to-escape-inspector/" },

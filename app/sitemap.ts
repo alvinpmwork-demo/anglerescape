@@ -50,6 +50,13 @@ const ROUTES: Route[] = [
     locales: ["en"],
     lastModified: "2026-12-14",
   },
+  {
+    path: "/fishing-games/cozy-fishing-games/",
+    priority: 0.7,
+    changeFrequency: "monthly",
+    locales: ["en"],
+    lastModified: "2026-12-21",
+  },
   { path: "/vs/unbaitable/", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about/", priority: 0.4, changeFrequency: "monthly" },
   { path: "/contact/", priority: 0.3, changeFrequency: "monthly" },
