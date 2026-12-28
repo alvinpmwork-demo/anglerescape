@@ -65,6 +65,9 @@ export const fishingGamesEn: ArticleContent = {
         { title: "unBAITable", meta: "itch.io · Pay what you want", body: "Story game in a world where fishing is banned; dodge patrols across story nights.", href: L.unbaitable },
         { title: "Risk of Reel", meta: "itch.io", body: "Small night-fishing game where the spot is illegal in-game and you hide from guards.", href: L.riskofreel },
       ],
+      links: [
+        { label: "How to play Tiny Fishing: controls, upgrades and tips", href: "/fishing-games/tiny-fishing-how-to-play/" },
+      ],
     },
     {
       h2: "Best Fishing Games on PC and Console",
@@ -116,6 +119,7 @@ export const fishingGamesEn: ArticleContent = {
     { label: "Play Second Escape free", href: "/play/second-escape/" },
     { label: "Easy fishing games for beginners", href: "/fishing-games/easy-fishing-games-for-beginners/" },
     { label: "Cozy fishing games", href: "/fishing-games/cozy-fishing-games/" },
+    { label: "How to play Tiny Fishing", href: "/fishing-games/tiny-fishing-how-to-play/" },
     { label: "Games like unBAITable", href: "/similar-games/" },
     { label: "Illegal fishing games (all fiction)", href: "/similar-games/illegal-fishing-games/" },
     { label: "Chinese fishing guy meme explained", href: "/meme/fishing-guy-meme/" },
