@@ -57,6 +57,13 @@ const ROUTES: Route[] = [
     locales: ["en"],
     lastModified: "2026-12-21",
   },
+  {
+    path: "/fishing-games/tiny-fishing-how-to-play/",
+    priority: 0.7,
+    changeFrequency: "monthly",
+    locales: ["en"],
+    lastModified: "2026-12-28",
+  },
   { path: "/vs/unbaitable/", priority: 0.7, changeFrequency: "monthly" },
   { path: "/about/", priority: 0.4, changeFrequency: "monthly" },
   { path: "/contact/", priority: 0.3, changeFrequency: "monthly" },

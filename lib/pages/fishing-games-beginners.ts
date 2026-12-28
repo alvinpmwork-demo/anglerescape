@@ -21,7 +21,10 @@ export const beginnerFishingGamesEn: ArticleContent = {
         "If your hook keeps filling up before it reaches the surface, raise the maximum number of fish you can catch per cast. If you want to see fish your hook hasn’t reached yet, increase the maximum depth. Change one upgrade at a time so you can see what it does. Poki also lists an offline earnings upgrade for earning cash between sessions.",
         "Tiny Fishing fits a short break because each cast gives you a natural stopping point. The appeal is seeing what your next haul brings in as you go deeper. Poki lists support for phones, tablets, and computers.",
       ],
-      links: [{ label: "Play Tiny Fishing free on Poki", href: "https://poki.com/en/g/tiny-fishing" }],
+      links: [
+        { label: "Play Tiny Fishing free on Poki", href: "https://poki.com/en/g/tiny-fishing" },
+        { label: "How to play Tiny Fishing: controls, upgrades and tips", href: "/fishing-games/tiny-fishing-how-to-play/" },
+      ],
     },
     {
       h2: "Second Escape for a short timing challenge",
@@ -95,6 +98,7 @@ export const beginnerFishingGamesEn: ArticleContent = {
     { label: "Play Second Escape free", href: "/play/second-escape/" },
     { label: "Second Escape controls and in-game tips", href: "/guides/how-to-escape-inspector/" },
     { label: "Cozy fishing games", href: "/fishing-games/cozy-fishing-games/" },
+    { label: "How to play Tiny Fishing", href: "/fishing-games/tiny-fishing-how-to-play/" },
   ],
   schemaType: "Article",
 };

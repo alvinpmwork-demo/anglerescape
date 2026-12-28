@@ -97,6 +97,7 @@ export const cozyFishingGamesEn: ArticleContent = {
         { label: "A Short Hike on Steam", href: "https://store.steampowered.com/app/1055540/A_Short_Hike/" },
         { label: "Stardew Valley official site", href: "https://www.stardewvalley.net/" },
         { label: "Play Tiny Fishing free on Poki", href: "https://poki.com/en/g/tiny-fishing" },
+        { label: "How to play Tiny Fishing: controls, upgrades and tips", href: "/fishing-games/tiny-fishing-how-to-play/" },
       ],
     },
     {
@@ -142,6 +143,7 @@ export const cozyFishingGamesEn: ArticleContent = {
   related: [
     { label: "Fishing games hub (free browser + PC picks)", href: "/fishing-games/" },
     { label: "Easy fishing games for beginners", href: "/fishing-games/easy-fishing-games-for-beginners/" },
+    { label: "How to play Tiny Fishing", href: "/fishing-games/tiny-fishing-how-to-play/" },
     { label: "Similar games: cozy, stealth, or chase", href: "/similar-games/" },
     { label: "Play Second Escape free", href: "/play/second-escape/" },
   ],
